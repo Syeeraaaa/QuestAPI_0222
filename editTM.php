@@ -1,5 +1,5 @@
 <?php
-include_once "koneks.php";
+include_once "koneksi.php";
 
 $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
@@ -11,9 +11,9 @@ if ($id > 0) {
         $alamat = isset($inputData['alamat']) ? $inputData['alamat'] : '';
         $telpon = isset($inputData['telpon']) ? $inputData['telpon'] : '';
 
-        $query = mysqli_query($conn, "UPDATE teman SET nama = '" . $nama . "' ,alamat = '" . $alamat . "' ,telpon = '" . $telpon . "' WHERE id = '" . $id . "'");
+        $query = mysqli_query($koneksi, "UPDATE teman SET nama = '" . $nama . "' ,alamat = '" . $alamat . "' ,telpon = '" . $telpon . "' WHERE id = '" . $id . "'");
 
-        if (mysqli_affected_rows($conn) > 0) {
+        if (mysqli_affected_rows($koneksi) > 0) {
             header('Content-Type: application/json');
             echo json_encode(['message' => 'Data berhasil di-update']);
         } else {
