@@ -1,12 +1,12 @@
 <?php
-	include_once "koneks.php";
+	include_once "koneksi.php";
 
 	$id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
 	if($id > 0) {
-		$query = mysqli_query($conn,"DELETE FROM teman WHERE id = '".$id."'");
+		$query = mysqli_query($koneksi,"DELETE FROM teman WHERE id = '".$id."'");
 		
-		if(mysqli_affected_rows($conn) > 0){
+		if(mysqli_affected_rows($koneksi) > 0){
 			header('Content-Type: application/json');
 			$response = array('message' => 'Data berhasil dihapus');
         		echo json_encode($response);

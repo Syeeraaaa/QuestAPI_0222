@@ -1,8 +1,8 @@
 <?php
-	include_once "koneks.php";
+	include_once "koneksi.php";
 
 
-	$result	= mysqli_query($conn,"SELECT * FROM teman order by nama");
+	$result	= mysqli_query($koneksi,"SELECT * FROM teman order by nama");
 	$json = array();
 	
 	while($row = mysqli_fetch_assoc($result)){
