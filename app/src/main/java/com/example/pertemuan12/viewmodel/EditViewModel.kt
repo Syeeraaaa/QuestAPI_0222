@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.pertemuan12.repositori.RepositoryDataSiswa
 import com.example.pertemuan12.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
+import retrofit2.Response
 
 class EditViewModel(savedStateHandle: SavedStateHandle, private val repositoryDataSiswa:
 RepositoryDataSiswa
