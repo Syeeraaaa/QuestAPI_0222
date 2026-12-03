@@ -1,6 +1,5 @@
 package com.example.pertemuan12.uicontroller
 
-import android.R.attr.type
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.compose.runtime.Composable
@@ -38,8 +37,10 @@ fun HostNavigasi(
     ) {
         composable(DestinasiHome.route) {
             HomeScreen(
-                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) }
-            )
+                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+                navigationToItemUpdate = {
+                    navController.navigate("${DestinasiDetail.route}/${it}")
+                })
         }
         composable(DestinasiEntry.route) {
             EntrySiswaScreen(
