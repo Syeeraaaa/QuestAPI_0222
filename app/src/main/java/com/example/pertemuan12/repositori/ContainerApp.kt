@@ -7,6 +7,8 @@ import com.example.pertemuan12.repositori.RepositoryDataSiswa
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 
 interface ContainerApp {
@@ -16,12 +18,12 @@ interface ContainerApp {
 class DefaultContainerApp : ContainerApp {
     private val baseUrl = "http://10.0.2.2/tiumy/"
 
-    // private val logging = HttpLoggingInterceptor().apply {
-    //     level = HttpLoggingInterceptor.Level.BODY
-    // }
-    // private val client = OkHttpClient.Builder()
-    //     .addInterceptor(logging)
-    //     .build()
+    private val logging = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
+    private val client = OkHttpClient.Builder()
+        .addInterceptor(logging)
+        .build()
 
     private val retrofit: Retrofit = Retrofit.Builder()
         .baseUrl(baseUrl)
@@ -32,7 +34,7 @@ class DefaultContainerApp : ContainerApp {
                 isLenient = true
             }.asConverterFactory("application/json".toMediaType())
         )
-        // .client(client)
+        .client(client)
         .build()
 
     private val retrofitService: ServiceApiSiswa by lazy {
