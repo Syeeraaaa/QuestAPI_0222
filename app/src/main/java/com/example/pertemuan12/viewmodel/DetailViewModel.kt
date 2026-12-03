@@ -1,7 +1,6 @@
 package com.example.pertemuan12.viewmodel
 
 import android.annotation.SuppressLint
-import android.net.http.HttpException
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -12,7 +11,8 @@ import com.example.pertemuan12.modeldata.DataSiswa
 import com.example.pertemuan12.repositori.RepositoryDataSiswa
 import com.example.pertemuan12.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
-import okhttp3.Response
+import retrofit2.HttpException
+import retrofit2.Response
 import java.io.IOException
 
 sealed interface StatusUIDetail {
