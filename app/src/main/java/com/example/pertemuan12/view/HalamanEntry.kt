@@ -8,6 +8,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Divider
 import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -139,10 +140,9 @@ fun FormTambahSiswa(
             )
         }
 
-        HorizontalDivider(
-            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_medium)),
+        Divider(
             thickness = dimensionResource(R.dimen.padding_small),
-            color = DividerDefaults.color
+            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_small))
         )
     }
 }
